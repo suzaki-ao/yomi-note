@@ -28,21 +28,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#22262E">
-<title>読みノート v6.7 ― 手書き・読み上げノート</title>
+<title>読みノート v7.0 ― 手書き・読み上げノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Klee+One:wght@400;600&family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FBF8F2;
-    --paper-deep:#F3EEE3;
-    --ink:#22262E;
-    --ink-soft:#5B6270;
-    --line:#DAD3C4;
-    --accent:#B5432E;
-    --accent-soft:#EFD9CF;
-    --teal:#3E6E63;
+    --paper:#F7F5F0;
+    --paper-deep:#EDEAE2;
+    --ink:#1B2538;
+    --ink-soft:#586377;
+    --line:#DAD9D2;
+    --accent:#3D5AF1;
+    --accent-soft:#E6EBFE;
+    --teal:#12906F;
     --white:#FFFFFF;
-    --shadow:0 6px 22px rgba(34,38,46,0.14);
+    --shadow:0 6px 22px rgba(27,37,56,0.14);
     --radius:10px;
   }
   *{box-sizing:border-box;}
@@ -158,12 +158,12 @@
   }
   .thumb.active{border-color:var(--accent);}
   .thumb-inner{
-    width:100%;aspect-ratio:210/297;background:repeating-radial-gradient(circle,#D8D0BC 0.6px,transparent 1px);
-    background-size:14px 14px;background-color:#FFFDF8;overflow:hidden;display:flex;
+    width:100%;aspect-ratio:210/297;background:repeating-radial-gradient(circle,#D3D2CA 0.6px,transparent 1px);
+    background-size:14px 14px;background-color:#FBFAF7;overflow:hidden;display:flex;
   }
   .thumb-inner img{width:100%;height:100%;object-fit:cover;}
   .thumb span{
-    position:absolute;bottom:3px;right:5px;font-size:10px;background:rgba(34,38,46,0.75);
+    position:absolute;bottom:3px;right:5px;font-size:10px;background:rgba(27,37,56,0.75);
     color:#fff;padding:1px 5px;border-radius:4px;
   }
   .thumb-ocr-badge{
@@ -222,7 +222,7 @@
 
   /* ---------- canvas area ---------- */
   #canvasArea{flex:1;overflow:auto;background:
-    radial-gradient(circle at 20% 10%,rgba(181,67,46,0.05),transparent 45%),var(--paper-deep);
+    radial-gradient(circle at 20% 10%,rgba(61,90,241,0.05),transparent 45%),var(--paper-deep);
     display:flex;justify-content:center;padding:20px;}
   #pageSizer{position:relative;flex-shrink:0;height:fit-content;}
   .page{
@@ -230,8 +230,8 @@
     box-shadow:var(--shadow);will-change:transform;
   }
   .page.blank{
-    background-image:radial-gradient(circle,#D8D0BC 1px,transparent 1.6px);
-    background-size:28px 28px;background-color:#FFFDF8;
+    background-image:radial-gradient(circle,#D3D2CA 1px,transparent 1.6px);
+    background-size:28px 28px;background-color:#FBFAF7;
   }
   #bgImg{position:absolute;inset:0;width:100%;height:100%;display:none;user-select:none;pointer-events:none;}
   #inkCanvas,#rulerPreview{position:absolute;inset:0;width:100%;height:100%;touch-action:none;}
@@ -301,7 +301,7 @@
   @keyframes mic-pulse{0%{box-shadow:0 0 0 0 rgba(217,69,58,0.55);}70%{box-shadow:0 0 0 7px rgba(217,69,58,0);}100%{box-shadow:0 0 0 0 rgba(217,69,58,0);}}
 
   .ocr-rect{position:absolute;border:1.4px dashed rgba(62,110,99,0.55);background:rgba(62,110,99,0.05);border-radius:2px;}
-  .ocr-rect.manual{border-color:rgba(181,67,46,0.6);background:rgba(181,67,46,0.06);}
+  .ocr-rect.manual{border-color:rgba(61,90,241,0.6);background:rgba(61,90,241,0.06);}
   .ocr-rect.selection{border-color:rgba(47,95,168,0.65);background:rgba(47,95,168,0.07);}
   .ocr-rect.reading-excluded{border-style:dotted;opacity:.5;background:repeating-linear-gradient(45deg,rgba(122,127,138,0.06),rgba(122,127,138,0.06) 5px,rgba(122,127,138,0.14) 5px,rgba(122,127,138,0.14) 10px);}
   /* 【追加】認識された範囲の右上に自動で付く読み上げボタン。
@@ -311,16 +311,16 @@
     position:absolute;top:-11px;right:-11px;width:24px;height:24px;border-radius:50%;
     border:1.5px solid rgba(62,110,99,0.55);background:#fff;color:var(--teal);
     font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;
-    padding:0;cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px rgba(34,38,46,0.18);
+    padding:0;cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px rgba(27,37,56,0.18);
     z-index:5;
   }
   .ocr-rect-speak:hover{background:var(--teal);color:#fff;transform:scale(1.08);}
   .ocr-rect-speak.playing{background:var(--accent);border-color:var(--accent);color:#fff;}
-  .ocr-rect.manual .ocr-rect-speak{border-color:rgba(181,67,46,0.6);color:var(--accent);}
+  .ocr-rect.manual .ocr-rect-speak{border-color:rgba(61,90,241,0.6);color:var(--accent);}
   .ocr-rect.manual .ocr-rect-speak:hover{background:var(--accent);color:#fff;}
   .exclude-rect{
     position:absolute;border:1.5px dashed var(--accent);border-radius:3px;
-    background-image:repeating-linear-gradient(45deg, rgba(181,67,46,0.14) 0 6px, rgba(181,67,46,0.03) 6px 12px);
+    background-image:repeating-linear-gradient(45deg, rgba(61,90,241,0.14) 0 6px, rgba(61,90,241,0.03) 6px 12px);
   }
   /* 【v5.1で追加】OCR除外システムのデモンストレーション（プレビュー）用。
      まだ確定していない候補だとひと目で分かるよう、青の破線・別バッジにする。 */
@@ -345,15 +345,15 @@
   .manual-divider.vertical{box-shadow:none;border-left:2.5px dashed var(--teal);}
   .manual-divider.disabled{border-color:#B9BFC7;opacity:.45;}
   .read-highlight{
-    position:absolute;display:none;background:rgba(181,67,46,0.18);
+    position:absolute;display:none;background:rgba(61,90,241,0.18);
     border-bottom:2.5px solid var(--accent);border-radius:3px;
     transition:left .15s,top .15s,width .15s,height .15s;
   }
-  .drag-rect{position:absolute;display:none;border:1.5px solid var(--accent);background:rgba(181,67,46,0.12);border-radius:2px;}
+  .drag-rect{position:absolute;display:none;border:1.5px solid var(--accent);background:rgba(61,90,241,0.12);border-radius:2px;}
   .slide-sweep-line{
     position:absolute;top:0;bottom:0;width:4px;display:none;z-index:6;pointer-events:none;
-    background:linear-gradient(180deg, var(--accent), rgba(181,67,46,0.15));
-    box-shadow:0 0 14px 2px rgba(181,67,46,0.65);transition:left .12s linear;
+    background:linear-gradient(180deg, var(--accent), rgba(61,90,241,0.15));
+    box-shadow:0 0 14px 2px rgba(61,90,241,0.65);transition:left .12s linear;
   }
 
   .manual-editor{
@@ -374,7 +374,7 @@
      画面中央に大きく表示するモーダル形式に変更。子どもでも迷わないよう、
      ボタン・文字・プレビューをすべて大きくしている。 ---------- */
   .formula-backdrop{
-    position:fixed;inset:0;background:rgba(34,38,46,0.5);z-index:300;
+    position:fixed;inset:0;background:rgba(27,37,56,0.5);z-index:300;
     display:flex;align-items:center;justify-content:center;padding:20px;
   }
   .formula-editor{
@@ -446,14 +446,14 @@
   .link-label{font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;}
   .link-open-btn{border:none;background:var(--teal);color:#fff;border-radius:5px;padding:4px 8px;font-size:10.5px;flex-shrink:0;}
   /* ---------- 【v4.5で追加】テストモード ---------- */
-  .test-mode-locked-card{border-color:#B5432E;background:#FFF4F1;flex-wrap:wrap;}
-  .test-mode-lock-badge{width:100%;font-size:10px;font-weight:700;color:#B5432E;}
+  .test-mode-locked-card{border-color:#3D5AF1;background:#F0F3FE;flex-wrap:wrap;}
+  .test-mode-lock-badge{width:100%;font-size:10px;font-weight:700;color:#3D5AF1;}
   .test-mode-badge{
     display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#fff;
-    background:#B5432E;border:1px solid #8f3222;padding:3px 9px;border-radius:12px;margin-left:10px;
+    background:#3D5AF1;border:1px solid #2A41C4;padding:3px 9px;border-radius:12px;margin-left:10px;
   }
   .test-mode-badge.hidden{display:none;}
-  #testModeBtn.active{background:#B5432E;color:#fff;border-color:#8f3222;}
+  #testModeBtn.active{background:#3D5AF1;color:#fff;border-color:#2A41C4;}
   [data-test-mode-hide].test-mode-disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6);pointer-events:none;}
   .tool-btn.test-mode-disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6);}
   .btn.test-mode-disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6);}
@@ -465,7 +465,7 @@
 
   /* ---------- モーダル(グラフ挿入) ---------- */
   .modal-overlay{
-    position:fixed;inset:0;background:rgba(34,38,46,0.45);display:flex;
+    position:fixed;inset:0;background:rgba(27,37,56,0.45);display:flex;
     align-items:center;justify-content:center;z-index:200;
   }
   .modal-overlay.hidden{display:none;}
@@ -507,7 +507,7 @@
   .cmd-log{flex:1;overflow-y:auto;padding:10px 12px;font-size:12.5px;line-height:1.65;font-family:"Courier New",monospace;}
   .cmd-line{white-space:pre-wrap;word-break:break-word;margin-bottom:2px;}
   .cmd-line.cmd-echo{color:#8fd6a0;}
-  .cmd-line.cmd-error{color:#e08a7d;}
+  .cmd-line.cmd-error{color:#8FA2EE;}
   .cmd-line.cmd-ok{color:#9ecbe0;}
   .cmd-line.cmd-title{color:#f0c46a;font-weight:700;margin-top:6px;}
   .cmd-line.cmd-list-item{color:#c7ccd3;padding-left:10px;}
@@ -546,7 +546,7 @@
   #ocrStatus{font-size:11.5px;color:var(--ink-soft);background:var(--paper);padding:7px 9px;border-radius:6px;min-height:16px;}
   .empty-hint{font-size:12px;color:var(--ink-soft);line-height:1.6;background:var(--paper);padding:10px;border-radius:8px;}
   .ocr-item{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;}
-  .ocr-item.excluded{opacity:.62;background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 8px,#EFE9DC 8px,#EFE9DC 16px);}
+  .ocr-item.excluded{opacity:.62;background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 8px,#EAE8E1 8px,#EAE8E1 16px);}
   .badge.annotation{background:#9A8B6F;}
   .badge.graphic-suspect{background:#6B7A9A;}
   .read-toggle-row{margin-top:6px;font-size:11px;}
@@ -590,7 +590,7 @@
 
   /* ---------- マルチプラットフォーム対応（タブレット・スマホ幅） ---------- */
   #mobileMenuBtns{display:none;}
-  .drawer-backdrop{position:fixed;inset:0;background:rgba(34,38,46,0.4);z-index:150;display:none;}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(27,37,56,0.4);z-index:150;display:none;}
   .drawer-backdrop.show{display:block;}
   @media (max-width: 900px){
     #mobileMenuBtns{display:flex;}
@@ -644,18 +644,6 @@
     .multi-select-bar button{padding:8px 14px;font-size:13px;}
     button, .btn, .icon-btn, .tool-btn{touch-action:manipulation;}
   }
-  /* 【v6.2で追加】意見・アンケート画面 */
-  .fb-note{font-size:12px;color:var(--ink-soft);margin:6px 0 10px;line-height:1.6;}
-  .fb-label{font-size:13px;font-weight:600;margin:10px 0 4px;}
-  .fb-rate{display:flex;gap:6px;}
-  .fb-rate button{flex:1;padding:8px 0;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:15px;cursor:pointer;}
-  .fb-rate button.on{background:var(--accent);color:#fff;border-color:var(--accent);}
-  .fb-select,.fb-text{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;font-family:inherit;}
-  .fb-cats{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:12.5px;}
-  .fb-cats label,.fb-auto{display:flex;align-items:flex-start;gap:6px;}
-  .fb-hr{border:none;border-top:1px solid var(--line);margin:14px 0 6px;}
-  .fb-sum{font-size:12px;background:var(--paper-deep);padding:6px 8px;border-radius:6px;line-height:1.6;}
-  .fb-auto{font-size:12px;margin-top:8px;}
   @media (max-width:520px){.fb-cats{grid-template-columns:1fr;}}
 
   /* ============ ノートモード（v6.6） ============ */
@@ -678,35 +666,103 @@
   .note-sw.paper{border-radius:6px;}
   .note-desc{font-size:12px;color:var(--ink-soft);margin:10px 0 4px;min-height:18px;}
   .btn.small{font-size:11.5px;padding:3px 9px;}
-  .note-options{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#FFFDF8;font-size:12px;}
+  .note-options{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#FBFAF7;font-size:12px;}
   .note-options.hidden{display:none;}
   .note-opt-title{font-weight:700;margin-bottom:5px;color:var(--ink-soft);}
   .note-opt-hint{font-size:11px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
   .note-opt-line{display:flex;align-items:center;gap:5px;margin-top:5px;}
   .note-shape-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
   .textbox.grid-tb{cursor:text;}
-  .textbox.grid-tb:hover:not(.selected):not(.editing){box-shadow:0 0 0 1px rgba(181,67,46,.35);}
+  .textbox.grid-tb:hover:not(.selected):not(.editing){box-shadow:0 0 0 1px rgba(61,90,241,.35);}
   .media-obj.media-sticky,.media-obj.media-shape,.media-obj.media-check{border-radius:0;}
   .note-sticky{box-shadow:0 4px 10px rgba(0,0,0,.28);border-radius:2px;overflow:hidden;}
-  .note-sticky-text{position:absolute;inset:0;padding:12px 12px 14px;line-height:1.4;color:#22262E;overflow:hidden;white-space:pre-wrap;word-break:break-all;outline:none;cursor:move;}
+  .note-sticky-text{position:absolute;inset:0;padding:12px 12px 14px;line-height:1.4;color:#1B2538;overflow:hidden;white-space:pre-wrap;word-break:break-all;outline:none;cursor:move;}
   .note-sticky-text.editing{cursor:text;background:rgba(255,255,255,.35);}
   .note-sticky-fold{position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 22px 22px;border-color:transparent transparent rgba(0,0,0,.12) transparent;pointer-events:none;}
   .note-check{width:100%;height:100%;box-sizing:border-box;border:2.5px solid #2E7D32;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;background:rgba(255,255,255,.55);line-height:1;}
   .note-media-palette{display:none;align-items:center;gap:2px;margin-right:6px;}
   .note-media-palette .note-sw{width:20px;height:20px;margin:0 2px 0 0;}
+
+  /* ============================================================
+     【v7.0】Yomi Design 2 ― 画面デザインの一新と、機能の一体化（メニュー化）
+     ============================================================ */
+  :root{--radius:14px;--shadow:0 12px 34px rgba(27,37,56,0.12);}
+  *{scrollbar-width:thin;scrollbar-color:#C3C8D8 transparent;}
+  #topbar{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex-wrap:nowrap;
+    padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:rgba(255,255,255,0.92);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+    box-shadow:0 8px 28px rgba(27,37,56,0.07);z-index:60;}
+  .tb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .tb-row2{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:5px 8px;gap:6px;}
+  .tb-spacer{flex:1;min-width:6px;}
+  .hanko{background:linear-gradient(135deg,#3D5AF1,#7C5CFF);box-shadow:0 6px 16px rgba(61,90,241,.4),inset 0 0 0 2px rgba(255,255,255,.35);}
+  .brand-text h1{font-family:"Shippori Mincho",serif;letter-spacing:.05em;}
+  .ver-badge{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;}
+  #titleInput{border-radius:10px;background:#fff;width:170px;}
+  #schoolModeSelect{border-radius:10px!important;background:#fff;}
+  .btn{border-radius:10px;font-weight:600;}
+  .btn.primary{background:linear-gradient(135deg,#3D5AF1,#2A41C4);border-color:transparent;}
+  .icon-btn{border-radius:10px;}
+  .group{border-radius:12px;background:#fff;border:1px solid var(--line);}
+  .tb-row2 .group{background:transparent;border-color:transparent;padding:2px 4px;}
+  .tb-row2 #sentencePreview{flex:1 1 240px;order:0;margin-top:0;min-width:160px;}
+  .tb-menus{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+  .tb-menu{position:relative;}
+  .tb-menu-btn{border-radius:12px;font-weight:700;padding:8px 13px;}
+  .tb-menu.open>.tb-menu-btn,.tb-menu-btn:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+  .tb-menu.live>.tb-menu-btn{background:#FFF1D6;border-color:#E3A12F;color:#8A5A00;}
+  .tb-pop{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 22px 48px rgba(27,37,56,.2);padding:8px;display:none;flex-direction:column;gap:2px;z-index:300;}
+  .tb-menu.open>.tb-pop{display:flex;}
+  .tb-pop-title{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-soft);padding:6px 10px 4px;}
+  .tb-pop .btn,.tb-pop .icon-btn{width:100%;height:auto;min-height:40px;justify-content:flex-start;gap:10px;border:0;background:transparent!important;
+    color:var(--ink)!important;padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:600;text-align:left;text-decoration:none;white-space:normal;}
+  .tb-pop .icon-btn{display:flex;font-size:15px;}
+  .tb-pop .icon-btn::after{content:attr(data-label);font-size:13.5px;font-weight:600;}
+  .tb-pop .btn:hover,.tb-pop .icon-btn:hover{background:var(--accent-soft)!important;color:var(--accent)!important;}
+  .tb-pop .btn:disabled{opacity:.4;}
+  .tb-pop hr{border:0;border-top:1px solid var(--line);margin:4px 6px;}
+  .tb-pop .btn.active{background:#FFF1D6!important;color:#8A5A00!important;}
+  #quickFindBtn{border-radius:12px;font-weight:700;color:var(--ink-soft);}
+  #quickFindBtn kbd{font:11px monospace;background:var(--paper-deep);border-radius:5px;padding:1px 6px;}
+  /* 画面の部品 */
+  .tool-btn{border-radius:12px;}
+  .sidebar-section h3{letter-spacing:.06em;color:var(--ink-soft);}
+  .modal-box{border-radius:20px;box-shadow:0 30px 70px rgba(27,37,56,.35);}
+  .bottom-cmd-btn{background:linear-gradient(135deg,#3D5AF1,#6C4DF0);box-shadow:0 8px 20px rgba(61,90,241,.35);}
+  #toast{border-radius:999px;}
+  :focus-visible{outline:3px solid rgba(61,90,241,.55);outline-offset:2px;}
+  /* 機能を探す（Ctrl+K） */
+  .qf-wrap{position:fixed;inset:0;z-index:9950;background:rgba(27,37,56,.5);display:none;align-items:flex-start;justify-content:center;padding:12vh 12px 0;}
+  .qf-wrap.open{display:flex;}
+  .qf-box{width:min(640px,100%);background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden;color:var(--ink);}
+  .qf-box input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font:inherit;font-size:16px;outline:none;}
+  .qf-list{max-height:52vh;overflow:auto;padding:6px;}
+  .qf-it{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:14px;}
+  .qf-it small{margin-left:auto;color:var(--ink-soft);font-size:11px;white-space:nowrap;}
+  .qf-it.on,.qf-it:hover{background:var(--accent-soft);}
+  .qf-hint{padding:8px 14px;font-size:11.5px;color:var(--ink-soft);border-top:1px solid var(--line);background:var(--paper);}
+  @media (max-width:640px){
+    .tb-pop{position:fixed;left:8px;right:8px;top:auto;bottom:8px;max-height:72vh;overflow:auto;min-width:0;}
+    .tb-menu-btn{padding:8px 10px;}
+    #quickFindBtn kbd{display:none;}
+    #titleInput{width:120px;}
+  }
 </style>
 </head>
 <body>
 <div id="app">
 
   <header id="topbar">
+  <div class="tb-row tb-row1">
     <div class="brand">
       <div class="hanko">読</div>
-      <div class="brand-text"><h1>読みノート <span class="ver-badge">v6.7</span></h1><p>手書き・PDF/画像OCR読み上げノート</p></div>
+      <div class="brand-text"><h1>読みノート <span class="ver-badge">v7.0</span></h1><p>手書き・PDF/画像OCR読み上げノート</p></div>
       <span class="offline-badge hidden" id="offlineBadge" title="インターネットに接続されていません。音声入力は端末によっては引き続き使える場合がありますが、多くの環境では通信が必要です。">🔌 オフライン</span>
       <span class="test-mode-badge hidden" id="testModeBadge" title="テストモード中は、自動で公式が出てくる機能やリンク・動画がブロックされています">🧪 テストモード中</span>
       <span class="test-mode-badge hidden" id="testModeTimerBadge" style="background:#3A6EA5;" title="テストモードの残り時間">⏳ --:--</span>
     </div>
+    
     <div class="group" id="mobileMenuBtns">
       <button class="icon-btn" id="openLeftbarBtn" title="ツール一覧を開く">☰</button>
       <button class="icon-btn" id="openRightpanelBtn" title="認識結果を開く">📋</button>
@@ -718,36 +774,49 @@
       <option value="high">📗 高校生</option>
       <option value="university" selected>🎓 大学生・一般</option>
     </select>
-    <button class="btn" id="testModeBtn" title="テストモード：学校のテスト中に、自動で公式が出てくる機能や挿入済みのリンク・動画をブロックします（コマンド /test mode on・/test mode off でも切替可）">🧪 テストモード</button>
-    <button class="btn" id="testSettingsBtn" title="テストモードの詳細設定（画像・カメラ・定規・輪投げ・学年変更のブロックON/OFF、ログクリア用パスワードの設定）。テストモード中は開けません。テストモードを始める前に設定してください。">⚙️ 詳細設定</button>
-    <button class="btn" id="testLogBtn" title="テストモード中の操作ログを確認します">📋 テストログ</button>
-    <div class="divider"></div>
-    <button class="btn" id="noteTopBtn" title="ノートモード：用紙（罫線・方眼・コーネル式など）を選んでノートを作る（コマンド /note でも開けます）">📒 ノート</button>
-    <button class="btn" id="newNoteBtn" title="新規ノート">🆕 新規</button>
-    <button class="btn" id="importBtn" title="画像/PDFを取り込む">📥 取込</button>
     <input type="file" id="fileInput" accept="application/pdf,image/*" multiple style="display:none;">
-    <button class="btn primary" id="saveBtn" title="このブラウザに保存">💾 保存</button>
-    <button class="btn accent" id="exportPdfBtn" title="PDFとして書き出す">📄 PDF書き出し</button>
-    <button class="btn accent" id="exportZipBtn" title="各ページの画像とノートデータをZIPでまとめて書き出す">🗜️ ZIP書き出し</button>
-    <a class="icon-btn" id="homeLinkBtn" href="./Yomi_note_home_v44.html" target="_blank" rel="noopener" title="ホーム（更新情報まとめ）/ Home" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">🏠</a>
-    <a class="icon-btn" id="featureLinkBtn" href="./%E6%A9%9F%E8%83%BD%E7%B4%B9%E4%BB%8Bv20.html" target="_blank" rel="noopener" title="機能紹介 / Features" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">✨</a>
-    <a class="icon-btn" id="usageLinkBtn" href="./%E4%BD%BF%E3%81%84%E6%96%B9v37.html" target="_blank" rel="noopener" title="使い方ガイド / How to use" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">📖</a>
-    <a class="icon-btn" id="researchLinkBtn" href="./%E7%A0%94%E7%A9%B6v0_12.html" target="_blank" rel="noopener" title="研究ページ / Research" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">🔬</a>
-    <a class="icon-btn" id="termsLinkBtn" href="./%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84v35.html" target="_blank" rel="noopener" title="利用規約 / Terms of Use" style="text-decoration:none;display:flex;align-items:center;justify-content:center;">📜</a>
-    <button class="icon-btn" id="feedbackBtn" title="意見・アンケート（使いにくいところを教えてください）">💬</button>
-    <button class="icon-btn" id="dlcManageBtn" title="追加DLC（拡張機能）の管理">🧩</button>
-    <button class="icon-btn" id="fullscreenBtn" title="全画面表示に切り替え">⛶</button>
-    <button class="icon-btn" id="ocrLangBtn" title="OCRで認識する言語を選ぶ（日本語＋外国語など）">🌐</button>
-    <div class="group" title="ツールの表示位置（コマンド/tool up・/tool side と同じ機能）">
-      <button class="icon-btn" id="toolPosUpBtn" title="ツールを上部に表示">⬆️</button>
-      <button class="icon-btn" id="toolPosSideBtn" title="ツールを左に表示（元の位置）">⬅️</button>
+    <div class="tb-spacer"></div>
+    <div class="tb-menus">
+      <div class="tb-menu" data-menu="file"><button type="button" class="btn tb-menu-btn" aria-haspopup="true" aria-expanded="false">📁 ファイル ▾</button><div class="tb-pop"><div class="tb-pop-title">ノートを作る・保存する</div>
+        <button class="btn" id="newNoteBtn" title="新規ノート">🆕 新しいノート</button>
+        <button class="btn" id="noteTopBtn" title="ノートモード：用紙（罫線・方眼・コーネル式など）を選んでノートを作る（コマンド /note でも開けます）">📒 ノートモード（用紙を選ぶ）</button>
+        <hr>
+        <button class="btn" id="importBtn" title="画像/PDFを取り込む">📥 画像・PDFを取り込む</button>
+        <hr>
+        <button class="btn primary" id="saveBtn" title="このブラウザに保存">💾 このブラウザに保存</button>
+        <button class="btn accent" id="exportPdfBtn" title="PDFとして書き出す">📄 PDFで書き出す</button>
+        <button class="btn accent" id="exportZipBtn" title="各ページの画像とノートデータをZIPでまとめて書き出す">🗜️ ZIPで書き出す</button>
+      </div></div>
+      <div class="tb-menu" data-menu="test"><button type="button" class="btn tb-menu-btn" aria-haspopup="true" aria-expanded="false">🧪 テスト ▾</button><div class="tb-pop"><div class="tb-pop-title">学校のテスト向け</div>
+        <button class="btn" id="testModeBtn" title="テストモード：学校のテスト中に、自動で公式が出てくる機能や挿入済みのリンク・動画をブロックします（コマンド /test mode on・/test mode off でも切替可）">🧪 テストモード</button>
+        <button class="btn" id="testSettingsBtn" title="テストモードの詳細設定（画像・カメラ・定規・輪投げ・学年変更のブロックON/OFF、ログクリア用パスワードの設定）。テストモード中は開けません。テストモードを始める前に設定してください。">⚙️ 詳細設定</button>
+        <button class="btn" id="testLogBtn" title="テストモード中の操作ログを確認します">📋 テストログ</button>
+      </div></div>
+      <div class="tb-menu" data-menu="guide"><button type="button" class="btn tb-menu-btn" aria-haspopup="true" aria-expanded="false">📚 ガイド ▾</button><div class="tb-pop"><div class="tb-pop-title">ガイド・情報</div>
+        <a class="icon-btn" data-label="ホーム（更新情報）" id="homeLinkBtn" href="./Yomi_note_home_v45.html" target="_blank" rel="noopener" title="🏠 ホーム（更新情報）">🏠</a>
+        <a class="icon-btn" data-label="機能紹介" id="featureLinkBtn" href="./%E6%A9%9F%E8%83%BD%E7%B4%B9%E4%BB%8Bv21.html" target="_blank" rel="noopener" title="機能紹介">✨</a>
+        <a class="icon-btn" data-label="使い方ガイド" id="usageLinkBtn" href="./%E4%BD%BF%E3%81%84%E6%96%B9v38.html" target="_blank" rel="noopener" title="使い方ガイド">📖</a>
+        <a class="icon-btn" id="commandLinkBtn" href="./command-list-v31.html" target="_blank" rel="noopener" title="コマンド一覧" data-label="コマンド一覧">⌨️</a>
+        <a class="icon-btn" data-label="研究ページ" id="researchLinkBtn" href="./%E7%A0%94%E7%A9%B6v1_0.html" target="_blank" rel="noopener" title="研究ページ">🔬</a>
+        <a class="icon-btn" data-label="利用規約" id="termsLinkBtn" href="./%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84v36.html" target="_blank" rel="noopener" title="利用規約">📜</a>
+      </div></div>
+      <div class="tb-menu" data-menu="set"><button type="button" class="btn tb-menu-btn" aria-haspopup="true" aria-expanded="false">⚙ 設定 ▾</button><div class="tb-pop"><div class="tb-pop-title">設定・拡張</div>
+        <button class="icon-btn" data-label="追加DLC（拡張機能）の管理" id="dlcManageBtn" title="追加DLC（拡張機能）の管理">🧩</button>
+        <button class="icon-btn" data-label="OCR言語を選ぶ" id="ocrLangBtn" title="OCRで認識する言語を選ぶ（日本語＋外国語など）">🌐</button>
+        <button class="icon-btn" data-label="全画面表示" id="fullscreenBtn" title="全画面表示に切り替え">⛶</button>
+        <hr>
+        <button class="icon-btn" data-label="ツールを上部に表示" id="toolPosUpBtn" title="ツールを上部に表示">⬆️</button>
+        <button class="icon-btn" data-label="ツールを左に表示" id="toolPosSideBtn" title="ツールを左に表示（元の位置）">⬅️</button>
+      </div></div>
+      <button type="button" class="btn" id="quickFindBtn" title="したいことを文字で探して実行（Ctrl+K／⌘K）">🔎 機能を探す <kbd>Ctrl K</kbd></button>
     </div>
-    <div class="divider"></div>
+  </div>
+  <div class="tb-row tb-row2">
     <div class="group">
       <button class="icon-btn" id="undoBtn" title="元に戻す (Ctrl+Z)" disabled>↩</button>
       <button class="icon-btn" id="redoBtn" title="やり直す (Ctrl+Y)" disabled>↪</button>
     </div>
-    <div class="divider"></div>
+    
     <div class="group">
       <button class="icon-btn" id="prevPageBtn" title="前のページ">◀</button>
       <span id="pageIndicator">1 / 1</span>
@@ -759,7 +828,7 @@
       <button class="icon-btn" id="zoomInBtn" title="拡大">＋</button>
       <button class="icon-btn" id="fitZoomBtn" title="画面に合わせて表示">⛶</button>
     </div>
-    <div class="divider"></div>
+    
     <div class="group" title="一文ずつ読み上げ（句点「。」区切り／かぎ括弧内は除く）">
       <label>一文</label>
       <button class="icon-btn" id="sentencePrevBtn" title="前の文へ">⏮</button>
@@ -774,7 +843,9 @@
       <span>倍速</span>
     </div>
     <div id="sentencePreview">文章を読み込むとここに表示されます</div>
-  </header>
+  
+  </div>
+</header>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
@@ -1089,7 +1160,7 @@
     <div class="cmd-panel" id="cmdPanel">
       <div class="cmd-panel-header">
         <span class="cmd-mode-label">コマンド <span id="cmdModeLabel">@0</span></span>
-        <a class="cmd-help-link" href="./command-list-v30.html" target="_blank" rel="noopener" title="コマンド一覧を別ページで見る">？</a>
+        <a class="cmd-help-link" href="./command-list-v31.html" target="_blank" rel="noopener" title="コマンド一覧を別ページで見る">？</a>
         <button class="cmd-close-btn" id="cmdCloseBtn" title="閉じる">✕</button>
       </div>
       <div class="cmd-log" id="cmdLog"></div>
@@ -1175,8 +1246,8 @@
         </p>
         <div id="savedList"></div>
         <div style="margin-top:auto;padding-top:14px;text-align:center;">
-          <a href="./%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84v35.html" target="_blank" rel="noopener" style="font-size:11px;color:var(--ink-soft);text-decoration:underline;">利用規約 / Terms of Use</a>
-          <span id="savedTabUsageLinkSep">｜ <a href="./%E4%BD%BF%E3%81%84%E6%96%B9v37.html" id="savedTabUsageLink" target="_blank" rel="noopener" style="font-size:11px;color:var(--ink-soft);text-decoration:underline;">使い方 / How to use</a></span>
+          <a href="./%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84v36.html" target="_blank" rel="noopener" style="font-size:11px;color:var(--ink-soft);text-decoration:underline;">利用規約 / Terms of Use</a>
+          <span id="savedTabUsageLinkSep">｜ <a href="./%E4%BD%BF%E3%81%84%E6%96%B9v38.html" id="savedTabUsageLink" target="_blank" rel="noopener" style="font-size:11px;color:var(--ink-soft);text-decoration:underline;">使い方 / How to use</a></span>
         </div>
       </div>
     </aside>
@@ -3171,9 +3242,9 @@ function showFirstTimeIntro(){
     '<div style="font-size:13px;line-height:1.8;color:var(--ink-soft);margin-bottom:16px;">' +
       '<p style="margin:0 0 8px;">はじめての方向けに、かんたんな使い方をご案内します。</p>' +
       '<p style="margin:0 0 6px;">📝 左のツールから「ペン」や「文字」を選び、ノートに書き込めます。</p>' +
-      '<p style="margin:0 0 6px;">📷 「取込」からPDFや画像を読み込み、OCRで文字として認識できます。</p>' +
+      '<p style="margin:0 0 6px;">📷 「📁 ファイル」メニューの「取り込む」からPDFや画像を読み込み、OCRで文字として認識できます。</p>' +
       '<p style="margin:0 0 6px;">🔊 認識した文章は、右のパネルや「全文読み上げ」から読み上げられます。</p>' +
-      '<p style="margin:0;">🧩 右上の🧩ボタンから、読みやすさをサポートする追加DLCも導入できます。</p>' +
+      '<p style="margin:0;">🧩 「⚙ 設定」メニューの「追加DLC」から、読みやすさをサポートする追加DLCも導入できます。</p>' +
     '</div>' +
     '<div class="manual-editor-actions"><button type="button" id="introCloseBtn">もう表示しない</button><button type="button" id="introUsageBtn">使い方ガイドを見る</button></div>';
   overlay.appendChild(box);
@@ -3186,7 +3257,7 @@ function showFirstTimeIntro(){
   }
   document.getElementById('introCloseBtn').addEventListener('click', dismiss);
   document.getElementById('introUsageBtn').addEventListener('click', () => {
-    window.open('./%E4%BD%BF%E3%81%84%E6%96%B9v37.html', '_blank', 'noopener');
+    window.open('./%E4%BD%BF%E3%81%84%E6%96%B9v38.html', '_blank', 'noopener');
     dismiss();
   });
 }
@@ -7007,7 +7078,7 @@ function setTestMode(on){
   /* 【v4.6で追加】テストモード中は「追加コンテンツ（🧩）」「利用規約（📜）」以外の
      リンク・コマンド機能を非表示にする。ツールバーの位置切替（⬆️/⬅️）は
      上部バーのボタンからそのまま使えるので、コマンドが使えなくても困らない。 */
-  ['homeLinkBtn','usageLinkBtn','featureLinkBtn','researchLinkBtn'].forEach(id => {
+  ['homeLinkBtn','usageLinkBtn','featureLinkBtn','commandLinkBtn','researchLinkBtn'].forEach(id => {
     const el = document.getElementById(id);
 
     if (el) el.classList.toggle('hidden', testModeOn);
@@ -8271,7 +8342,7 @@ async function executeCommand(raw){
   const __mode = commandMode;
   window.__yomiCmdFailed = false;
   try { await executeCommandCore(raw); }
-  finally { try { YomiStats.recordCommand(__mode, raw, !!window.__yomiCmdFailed); } catch(e){} }
+  finally { /* 【v7.0】コマンドの記録は廃止 */ }
 }
 async function executeCommandCore(raw){
   const input = (raw || '').trim();
@@ -8308,7 +8379,6 @@ async function executeCommandCore(raw){
   { const a2m = input.match(/^\/aocr2(?:\s+(.+))?\s*$/i); if (a2m){ aocr2Command((a2m[1] || '').trim().toLowerCase()); return; } }
     { const ntm = input.match(/^\/note(?:\s+(.+))?\s*$/i); if (ntm){ noteCommand((ntm[1] || '').trim()); return; } }
 { const am = input.match(/^\/aocr(?:\s+(.+))?\s*$/i); if (am){ aocrCommand((am[1] || '').trim().toLowerCase()); return; } }
-  if (/^\/feedback\s*$/i.test(input)){ openFeedbackModal(); cmdLog('意見・アンケート画面を開きました（利用状況の書き出しもここからできます）', 'cmd-ok'); return; }
   if (newRunBusy){
     cmdLog('[@new] 一括実行中です。完了を待つか、/run stop で中止してください。', 'cmd-error', true);
     return;
@@ -8331,7 +8401,6 @@ function listAllCommands(){
       '/aocr ― AOCRv01エンジンの状態表示・オン／オフ・方式の切り替え（/aocr on、/aocr mode balanced）。AOCRv01.js が必要',
     '/aocr2 ― AOCRv02エンジン（試作）の状態表示・オン／オフ・方式の切り替え（/aocr2 on、/aocr2 mode compare|use、/aocr2 build）。AOCRv02.js が必要',
     '/note ― ノートモード：用紙（罫線・方眼・コーネル式など）を選ぶ画面を開く（/note list、/note new コーネル、/note add 方眼、/note change 罫線）',
-      '/feedback ― 意見・アンケート画面を開く（利用状況の書き出しもここから。どのモードでも使えます）',
       '/input ― PDF/画像を追加読み込み（縦横選択→自動でその範囲をOCR）',
       '/camera ― カメラで撮影して画像挿入・OCR',
       '/output [pdf|image] ― 作成した全ページを書き出す（省略時はPDF）',
@@ -9034,24 +9103,25 @@ async function runAllNewCommands(allPages, withOcr, withDebug){
    ・/debug errors      起動時から記録しているエラー（コンソールのエラー含む）を表示
    結果は /run copy でも、表示されるボタンでも、そのままコピーできる。
 ============================================================ */
-const YOMI_APP_VERSION = 'v6.7';
+const YOMI_APP_VERSION = 'v7.0';
 /* 【v6.4で追加】追加DLC（pin.js等）が、この本体にある機能を確かめるための目印 */
 window.YomiFeatures = Object.assign(window.YomiFeatures || {}, { formulaTargetPage: true, insertTargetPage: true, noteMode: true });
 const YOMI_EXPECTED_DOCS = [
-  { key: '使い方', re: /使い方v(\d+)/g, ver: '37' },
-  { key: '利用規約', re: /利用規約v(\d+)/g, ver: '35' },
-  { key: '機能紹介', re: /機能紹介v(\d+)/g, ver: '20' },
-  { key: '研究', re: /研究v(\d+_\d+)/g, ver: '0_12' },
-  { key: 'コマンド一覧', re: /command-list-v(\d+)/g, ver: '30' },
-  { key: 'ホーム', re: /Yomi_note_home_v(\d+)/g, ver: '44' }
+  { key: '使い方', re: /使い方v(\d+)/g, ver: '38' },
+  { key: '利用規約', re: /利用規約v(\d+)/g, ver: '36' },
+  { key: '機能紹介', re: /機能紹介v(\d+)/g, ver: '21' },
+  { key: '研究', re: /研究v(\d+_\d+)/g, ver: '1_0' },
+  { key: 'コマンド一覧', re: /command-list-v(\d+)/g, ver: '31' },
+  { key: 'ホーム', re: /Yomi_note_home_v(\d+)/g, ver: '45' }
 ];
 const YOMI_LINK_IDS = [
-  ['homeLinkBtn', 'ホーム', 'Yomi_note_home_v44.html'],
-  ['featureLinkBtn', '機能紹介', '機能紹介v20.html'],
-  ['usageLinkBtn', '使い方', '使い方v37.html'],
-  ['researchLinkBtn', '研究', '研究v0_12.html'],
-  ['termsLinkBtn', '利用規約', '利用規約v35.html'],
-  ['savedTabUsageLink', '使い方（保存タブ内）', '使い方v37.html']
+  ['homeLinkBtn', 'ホーム', 'Yomi_note_home_v45.html'],
+  ['featureLinkBtn', '機能紹介', '機能紹介v21.html'],
+  ['usageLinkBtn', '使い方', '使い方v38.html'],
+  ['researchLinkBtn', '研究', '研究v1_0.html'],
+  ['commandLinkBtn', 'コマンド一覧', 'command-list-v31.html'],
+  ['termsLinkBtn', '利用規約', '利用規約v36.html'],
+  ['savedTabUsageLink', '使い方（保存タブ内）', '使い方v38.html']
 ];
 let debugVerbose = false;
 let dbgCount = { ok: 0, warn: 0, ng: 0 };
@@ -9115,7 +9185,7 @@ function debugVersion(){
     [text, anchors].forEach(src => { let m; const re = new RegExp(d.re.source, 'g'); while ((m = re.exec(src))) seen[m[1]] = true; });
     Object.keys(seen).forEach(v => { if (v !== d.ver) bad.push(d.key + ' v' + v.replace('_', '.') + '（期待は v' + d.ver.replace('_', '.') + '）'); });
   });
-  bad.length ? bad.forEach(b => dbgNg('古い版へのリンクが残っています：' + b)) : dbgOk('リンク先の版はすべて最新（使い方v37／利用規約v35／機能紹介v20／研究v0.12／コマンド一覧v30／ホームv44）');
+  bad.length ? bad.forEach(b => dbgNg('古い版へのリンクが残っています：' + b)) : dbgOk('リンク先の版はすべて最新（使い方v38／利用規約v36／機能紹介v21／研究v1.0／コマンド一覧v31／ホームv45）');
   try {
     const rows = dlcVersionReport();
     if (!rows.length) dbgInfo('取り込み済みのDLCはありません');
@@ -9403,23 +9473,6 @@ async function debugLibs(){
   (window.yomiDebugErrors || []).filter(e => /リソース読み込み失敗/.test(e.msg)).forEach(e => dbgWarn('読み込みに失敗したファイル：' + e.msg.replace('リソース読み込み失敗: ', '')));
 }
 
-function debugStats(){
-  cmdLog('[debug] 利用状況の記録・意見アンケートのチェック（v6.2で追加）', 'cmd-ok');
-  try {
-    const sm = YomiStats.summary();
-    dbgOk('利用状況の記録を読み書きできます（使った日数 ' + sm.days + '／起動 ' + sm.sessions + '回／コマンド ' + sm.cmdTotal + '回／エラー ' + sm.errTotal + '件／回答 ' + sm.surveys + '件）');
-    const rep = YomiStats.buildReport();
-    const json = JSON.stringify(rep);
-    const kb = Math.round(json.length / 102.4) / 10;
-    json.length < 200000 ? dbgOk('書き出す形式（yomi-report）を作れました（約 ' + kb + 'KB）') : dbgWarn('記録が大きくなっています（約 ' + kb + 'KB）。書き出して消すことをおすすめします');
-    const title = String((notestate && notestate.title) || '').trim();
-    (title && title !== '新しいノート' && json.indexOf(title) !== -1) ? dbgNg('ノート名が記録に混ざっています') : dbgOk('ノート名など、ノートの内容は記録に混ざっていません');
-    const oddKeys = Object.keys(rep.cmds).filter(k => /[^\x20-\x7E]/.test(k));
-    oddKeys.length ? dbgNg('コマンド名に英数字以外が混ざっています（入力した文章が入った可能性）：' + oddKeys.slice(0, 5).join('、')) : dbgOk('記録したコマンド名は、すべて英数字と記号だけです');
-    dbgInfo('記録はこの端末の中だけにあり、外部へは送信しません（集計ページ chartv0.html で確認できます）');
-    document.getElementById('feedbackBtn') ? dbgOk('💬ボタン（意見・アンケート）があります') : dbgNg('💬ボタンが見つかりません');
-  } catch(e){ dbgNg('利用状況の記録のチェックに失敗：' + (e && e.message ? e.message : String(e))); }
-}
 function debugCommands(){
   cmdLog('[debug] コマンド定義のチェック', 'cmd-ok');
   const listSrc = listNewCommands.toString();
@@ -9454,7 +9507,6 @@ const DEBUG_LIST = [
   { cmd: '/debug note', short: 'ノートの整合性', fn: debugNote },
   { cmd: '/debug libs', short: 'ライブラリ', fn: debugLibs },
   { cmd: '/debug commands', short: 'コマンド定義', fn: debugCommands },
-  { cmd: '/debug stats', short: '利用状況の記録', fn: debugStats },
   { cmd: '/debug errors', short: '記録されたエラー', fn: debugErrors }
 ];
 function listDebugCommands(){
@@ -9472,7 +9524,6 @@ function listDebugCommands(){
   cmdLog('  /debug note ―― ノートのページ・テキストボックス・OCRブロックの整合性', 'cmd-ok');
   cmdLog('  /debug libs ―― OCR・PDF・ZIP・グラフ・数式ライブラリの読み込み', 'cmd-ok');
   cmdLog('  /debug commands ―― コマンドの定義と一覧の抜け', 'cmd-ok');
-  cmdLog('  /debug stats ―― 利用状況の記録と意見アンケートの動作（ノートの内容が混ざっていないかも確認）', 'cmd-ok');
   cmdLog('  /debug errors ―― 起動時から記録したエラー（/debug errors clear で消去）', 'cmd-ok');
   cmdLog('  /debug on ／ /debug off ―― 詳細表示（各コマンドの所要時間・ノートの変化・エラーを報告）', 'cmd-ok');
   cmdLog('  /new 〇〇 @debug ―― 検証コマンドを1つ、詳細表示つきで実行（例：/new ocr compare @debug）', 'cmd-ok');
@@ -10242,7 +10293,7 @@ function importDlcFile(){
         const list = loadDlcList();
         list.push({ id: 'dlc_' + Date.now(), name: file.name, src: src, enabled: true });
         if (!saveDlcList(list)){ resolve(); return; }
-        dlcMsg('「' + file.name + '」を取り込みました。次回このノートを開いたときも自動的に読み込まれます（🧩ボタンから個別にオン/オフ・削除できます）。適用のため再読み込みします…');
+        dlcMsg('「' + file.name + '」を取り込みました。次回このノートを開いたときも自動的に読み込まれます（「⚙ 設定」メニューの「追加DLC」から個別にオン/オフ・削除できます）。適用のため再読み込みします…');
         setTimeout(() => location.reload(), 900);
         resolve();
       };
@@ -10520,7 +10571,7 @@ function dlcCheckVersions(){
   });
   const badges = Array.prototype.map.call(document.querySelectorAll('.dlc-badge'), el => (el.textContent || '').trim() + (el.getAttribute('data-dlc-badge-fixed') ? '（書き換え前の表記: v' + el.getAttribute('data-dlc-badge-fixed').split('→')[0] + '）' : ''));
   cmdLog('画面上のバッジ表記： ' + (badges.length ? badges.join(' ／ ') : 'なし'), 'cmd-ok');
-  cmdLog(rows.some(r => r.problems.length) ? '→ 食い違いがあります。🧩ボタンから、該当のDLCをいったん無効にして、もう一度有効にしてください。' : '→ 食い違いは見つかりませんでした。', 'cmd-ok');
+  cmdLog(rows.some(r => r.problems.length) ? '→ 食い違いがあります。「⚙ 設定」メニューの「追加DLC」から、該当のDLCをいったん無効にして、もう一度有効にしてください。' : '→ 食い違いは見つかりませんでした。', 'cmd-ok');
 }
 function loadStoredDlcIfEnabled(){
   migrateOldDlcStorage();
@@ -10920,258 +10971,7 @@ document.getElementById('cmdInput').addEventListener('keydown', e => {
   }
 });
 
-/* ============================================================
-   【v6.2で新規追加】利用状況の記録と、意見・アンケート
-   ------------------------------------------------------------
-   ・記録は、この端末のブラウザ（localStorage）の中だけに溜める。外部へは送信しない。
-   ・記録するのは、使った日と回数、コマンド名（引数は含めない）、機能ボタンの使用回数、
-     エラーの種類、ブラウザ／OS／画面の大きさの区分、アンケートの回答だけ。
-     ノートの中身（文字・画像・ファイル名）、音声、位置情報、名前は一切記録しない。
-   ・外へ出すのは、使う人が「書き出す」を押したときだけ。
-   ・集計ページ（chartv0.html。誰でも使える）で見られる。書き出す形式は yomi-report。
-============================================================ */
-const YomiStats = (function(){
-  const KEY = 'yomiStats_v1';
-  const MAX_CMDS = 300, MAX_ERRS = 60, MAX_DAYS = 120, MAX_SURVEYS = 20;
-  let st = null, dirty = false;
-  function pad(n){ return String(n).padStart(2, '0'); }
-  function today(){ const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function rid(len){
-    const a = new Uint8Array(Math.ceil(len / 2));
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
-    else for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
-    return Array.prototype.map.call(a, b => b.toString(16).padStart(2, '0')).join('').slice(0, len);
-  }
-  function fresh(){
-    return { schema: 'yomi-stats', v: 1, id: 'u_' + rid(16), firstSeen: today(), sessions: 0, days: {}, cmds: {}, features: {},
-             errors: {}, surveys: [], lastDrainT: 0, admin: 0 };
-  }
-  function load(){
-    if (st) return st;
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw){
-        const o = JSON.parse(raw);
-        if (o && o.schema === 'yomi-stats' && o.id){
-          st = Object.assign(fresh(), o);
-          st.days = st.days || {}; st.cmds = st.cmds || {}; st.features = st.features || {}; st.errors = st.errors || {}; st.surveys = st.surveys || [];
-          return st;
-        }
-      }
-    } catch(e){}
-    st = fresh();
-    return st;
-  }
-  function prune(){
-    const dayKeys = Object.keys(st.days).sort();
-    while (dayKeys.length > MAX_DAYS) delete st.days[dayKeys.shift()];
-    const ck = Object.keys(st.cmds);
-    if (ck.length > MAX_CMDS){ ck.sort((a, b) => st.cmds[a].n - st.cmds[b].n).slice(0, ck.length - MAX_CMDS).forEach(k => delete st.cmds[k]); }
-    const ek = Object.keys(st.errors);
-    if (ek.length > MAX_ERRS){ ek.sort((a, b) => st.errors[a].n - st.errors[b].n).slice(0, ek.length - MAX_ERRS).forEach(k => delete st.errors[k]); }
-    if (st.surveys.length > MAX_SURVEYS) st.surveys = st.surveys.slice(-MAX_SURVEYS);
-  }
-  function save(){
-    if (!st) return;
-    try { prune(); localStorage.setItem(KEY, JSON.stringify(st)); dirty = false; } catch(e){}
-  }
-  function day(){ const d = today(); load(); return st.days[d] || (st.days[d] = { s: 0, c: 0, e: 0 }); }
-  /* コマンド名だけを取り出す。{3} のような数字は {n} に、日本語などの自由入力は捨てる。 */
-  function normalizeKey(input){
-    let s = String(input || '').trim().toLowerCase();
-    if (s.charAt(0) !== '/') return '';
-    s = s.replace(/\{[^}]*\}/g, '{n}');
-    const toks = s.split(/\s+/).filter(t => /^[\/@a-z{}]+$/.test(t)).slice(0, 3);
-    return toks.join(' ').slice(0, 40);
-  }
-  function recordCommand(mode, input, failed){
-    load();
-    const key0 = normalizeKey(input);
-    if (!key0) return;
-    /* @new（研究開発）・/debug・/run は管理者用なので、使用状況には数えない */
-    if (mode === '@new' || /^\/(new|debug|run)(\s|$)/.test(key0)){ st.admin = (st.admin || 0) + 1; dirty = true; return; }
-    const key = (mode || '@0') + ' ' + key0;
-    const c = st.cmds[key] || (st.cmds[key] = { n: 0, e: 0 });
-    c.n++; if (failed) c.e++;
-    c.last = today();
-    const d = day(); d.c++;
-    dirty = true; save();
-  }
-  function feature(name){
-    load();
-    st.features[name] = (st.features[name] || 0) + 1;
-    dirty = true;
-  }
-  function drainErrors(){
-    load();
-    const buf = window.yomiDebugErrors || [];
-    let maxT = st.lastDrainT;
-    buf.forEach(e => {
-      if (!e || e.t <= st.lastDrainT) return;
-      if (e.t > maxT) maxT = e.t;
-      const msg = String(e.msg || '').replace(/https?:\/\/[^\s)]+/g, u => { try { return new URL(u).host + new URL(u).pathname; } catch(x){ return 'URL'; } }).slice(0, 120);
-      const key = (e.kind || 'error') + ': ' + msg;
-      const r = st.errors[key] || (st.errors[key] = { n: 0, kind: e.kind || 'error', first: today() });
-      r.n++; r.last = today(); r.ver = YOMI_APP_VERSION;
-      day().e++;
-      dirty = true;
-    });
-    st.lastDrainT = maxT;
-  }
-  function envInfo(){
-    const ua = navigator.userAgent || '';
-    let br = 'その他';
-    if (/Edg\//.test(ua)) br = 'Edge'; else if (/OPR\//.test(ua)) br = 'Opera'; else if (/Firefox\//.test(ua)) br = 'Firefox';
-    else if (/Chrome\//.test(ua)) br = 'Chrome'; else if (/Safari\//.test(ua)) br = 'Safari';
-    let os = 'その他';
-    if (/Windows/.test(ua)) os = 'Windows'; else if (/Android/.test(ua)) os = 'Android';
-    else if (/iPhone|iPod/.test(ua)) os = 'iOS'; else if (/iPad/.test(ua)) os = 'iPadOS';
-    else if (/Macintosh|Mac OS X/.test(ua)) os = (navigator.maxTouchPoints > 1 ? 'iPadOS' : 'macOS');
-    else if (/Linux/.test(ua)) os = 'Linux';
-    const w = window.innerWidth || 0;
-    const device = w < 700 ? 'スマホ' : (w < 1100 ? 'タブレット' : 'パソコン');
-    let desktop = false; try { desktop = isDesktopApp(); } catch(e){}
-    return { browser: br, os: os, device: device, lang: navigator.language || '', form: desktop ? 'デスクトップ版' : 'ブラウザ版' };
-  }
-  function sessionStart(){
-    load();
-    st.sessions++;
-    day().s++;
-    drainErrors();
-    save();
-  }
-  function addSurvey(s){
-    load();
-    st.surveys.push(s);
-    dirty = true; save();
-  }
-  function buildReport(){
-    load(); drainErrors(); save();
-    return {
-      schema: 'yomi-report', schemaV: 1, reportId: 'r_' + rid(12), createdAt: new Date().toISOString(),
-      appVersion: YOMI_APP_VERSION, installId: st.id, firstSeen: st.firstSeen, sessions: st.sessions,
-      days: st.days, cmds: st.cmds, features: st.features, errors: st.errors, surveys: st.surveys, env: envInfo()
-    };
-  }
-  function summary(){
-    load(); drainErrors();
-    const dayKeys = Object.keys(st.days);
-    let cmdTotal = 0, cmdErr = 0; Object.keys(st.cmds).forEach(k => { cmdTotal += st.cmds[k].n; cmdErr += st.cmds[k].e; });
-    let errTotal = 0; Object.keys(st.errors).forEach(k => { errTotal += st.errors[k].n; });
-    return { days: dayKeys.length, sessions: st.sessions, cmdTotal: cmdTotal, cmdErr: cmdErr, cmdKinds: Object.keys(st.cmds).length,
-             errTotal: errTotal, errKinds: Object.keys(st.errors).length, surveys: st.surveys.length, firstSeen: st.firstSeen };
-  }
-  function clearAll(){ st = fresh(); st.lastDrainT = Date.now(); dirty = true; save(); }
-  window.addEventListener('pagehide', () => { try { drainErrors(); if (dirty) save(); } catch(e){} });
-  document.addEventListener('visibilitychange', () => { try { if (document.visibilityState === 'hidden'){ drainErrors(); if (dirty) save(); } } catch(e){} });
-  setInterval(() => { try { drainErrors(); if (dirty) save(); } catch(e){} }, 30000);
-  return { sessionStart, recordCommand, feature, drainErrors, buildReport, summary, addSurvey, clearAll, envInfo, load, normalizeKey, rid };
-})();
-
-/* 機能ボタンの使用回数（ボタンのIDだけを数える。ノートの内容は見ない） */
-(function(){
-  const MAP = {
-    runOcrBtn:'ocr', runSlideOcrBtn:'slideOcr', runOcrAllBtn:'ocrAll', runSlideOcrAllBtn:'slideOcrAll', graphicPreviewBtn:'excludePreview',
-    playAllBtn:'readAll', playSentenceBtn:'readSentence', tbMic:'voiceInputBox', tbSpeak:'readBox', saveBtn:'save', exportPdfBtn:'exportPdf', exportZipBtn:'exportZip',
-    importBtn:'import', newNoteBtn:'newNote', addPageBtn:'addPage', delPageBtn:'delPage', insertImageBtn:'insertImage', insertChartBtn:'insertChart', insertLinkBtn:'insertLink',
-    insertVideoBtn:'insertVideo', openCameraBtn:'camera', testModeBtn:'testMode', dlcManageBtn:'dlcManage', ocrLangBtn:'ocrLang', openCommandBtn:'commandPalette',
-    fullscreenBtn:'fullscreen', undoBtn:'undo', redoBtn:'redo', feedbackBtn:'feedback'
-  };
-  document.addEventListener('click', e => {
-    try {
-      const b = e.target && e.target.closest ? e.target.closest('button[id]') : null;
-      if (b && MAP[b.id] && !b.disabled) YomiStats.feature(MAP[b.id]);
-    } catch(err){}
-  }, true);
-})();
-
-/* 意見・アンケート画面（💬ボタン、または /feedback） */
-const FEEDBACK_CATS = ['OCR（文字の読み取り）', '読み上げ', '音声入力', '保存・読み込み', '画面の見やすさ・操作のしやすさ', '動作が重い・固まる', '数式・化学式・グラフ', 'テストモード', 'コマンド', 'その他'];
-const FEEDBACK_USES = ['学校の勉強・宿題', 'テスト対策', '仕事・研究', '読み書きの支援（ディスレクシアなど）', 'ためしに触っている', 'その他'];
-function feedbackDownload(rep){
-  const blob = new Blob([JSON.stringify(rep, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  const d = new Date();
-  a.href = URL.createObjectURL(blob);
-  a.download = 'yomi-report-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.json';
-  document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-}
-function openFeedbackModal(){
-  if (document.getElementById('feedbackOverlay')) return;
-  const overlay = document.createElement('div');
-  overlay.className = 'modal-overlay'; overlay.id = 'feedbackOverlay';
-  const box = document.createElement('div');
-  box.className = 'modal-box'; box.style.width = '460px'; box.style.maxWidth = '94vw'; box.style.maxHeight = '90vh'; box.style.overflowY = 'auto';
-  const sm = YomiStats.summary();
-  box.innerHTML =
-    '<h3>💬 意見・アンケート</h3>' +
-    '<div class="fb-note">使いにくいところ、直してほしいところを教えてください。名前・住所・学校名など、個人が分かることは書かないでください。回答は、この端末のブラウザの中に保存されます。外部へは送信されません。開発者に伝えたいときは、下の「ファイルに書き出す」で作ったファイルを渡してください。</div>' +
-    '<div class="fb-label">使いやすさ（1＝使いにくい ／ 5＝使いやすい）</div>' +
-    '<div class="fb-rate" id="fbRate"></div>' +
-    '<div class="fb-label">主な使い道</div>' +
-    '<select id="fbUse" class="fb-select"><option value="">選んでください</option></select>' +
-    '<div class="fb-label">困っていること（いくつでも）</div>' +
-    '<div id="fbCats" class="fb-cats"></div>' +
-    '<div class="fb-label">自由に書いてください（500字まで）</div>' +
-    '<textarea id="fbText" class="fb-text" maxlength="500" rows="4" placeholder="例：全ページOCRのときに途中で止まった／ここの文字が小さくて見づらい"></textarea>' +
-    '<div class="manual-editor-actions"><button type="button" id="fbSaveBtn" data-act="ok">この回答を保存する</button></div>' +
-    '<hr class="fb-hr">' +
-    '<div class="fb-label">📊 この端末の利用状況</div>' +
-    '<div class="fb-sum">使った日数 ' + sm.days + '日／起動 ' + sm.sessions + '回／コマンド ' + sm.cmdTotal + '回（うち失敗 ' + sm.cmdErr + '回）／エラー ' + sm.errTotal + '件／保存した回答 ' + sm.surveys + '件</div>' +
-    '<div class="fb-note">記録しているのは、使った日と回数、コマンドの名前（入力した文章は含みません）、ボタンの使用回数、エラーの種類、ブラウザ・OSの種類、アンケートの回答だけです。ノートの文字・画像・ファイル名、音声は記録しません。</div>' +
-    '<div class="manual-editor-actions" style="flex-wrap:wrap;">' +
-      '<button type="button" id="fbExportBtn" data-act="ok">💾 ファイルに書き出す</button>' +
-      '<button type="button" id="fbCopyBtn" data-act="cancel">📋 コピー</button>' +
-      '<button type="button" id="fbViewBtn" data-act="ok">📊 集計ページで見る</button>' +
-      '<button type="button" id="fbClearBtn" data-act="cancel">🗑 記録を消す</button>' +
-    '</div>' +
-    '<div class="fb-note">記録も回答も、この端末の中だけにあります。集計ページ（chartv0.html）で、コマンドの使用回数やエラーを自分で確認できます。</div>' +
-    '<div class="manual-editor-actions"><button type="button" id="fbCloseBtn">閉じる</button></div>';
-  overlay.appendChild(box);
-  document.body.appendChild(overlay);
-  let rating = 0;
-  const rateWrap = box.querySelector('#fbRate');
-  for (let i = 1; i <= 5; i++){
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = String(i); b.setAttribute('aria-label', '使いやすさ ' + i);
-    b.addEventListener('click', () => { rating = i; Array.from(rateWrap.children).forEach((c, j) => c.classList.toggle('on', j === i - 1)); });
-    rateWrap.appendChild(b);
-  }
-  const useSel = box.querySelector('#fbUse');
-  FEEDBACK_USES.forEach(u => { const o = document.createElement('option'); o.value = u; o.textContent = u; useSel.appendChild(o); });
-  const catWrap = box.querySelector('#fbCats');
-  FEEDBACK_CATS.forEach(c => {
-    const l = document.createElement('label');
-    l.innerHTML = '<input type="checkbox" value="' + c + '"> ' + c;
-    catWrap.appendChild(l);
-  });
-  if (schoolMode === 'elementary') elementarizeRoot(box, true);
-  function closeModal(){ overlay.remove(); }
-  box.querySelector('#fbCloseBtn').addEventListener('click', closeModal);
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-  box.querySelector('#fbSaveBtn').addEventListener('click', () => {
-    const cats = Array.from(catWrap.querySelectorAll('input:checked')).map(c => c.value);
-    const text = box.querySelector('#fbText').value.trim().slice(0, 500);
-    if (!rating && !cats.length && !text){ flashToast('評価・困っていること・自由記述のどれかを入力してください'); return; }
-    YomiStats.addSurvey({ sid: 's_' + YomiStats.rid(8), at: new Date().toISOString(), ver: YOMI_APP_VERSION, rating: rating, use: useSel.value, cats: cats, text: text });
-    flashToast('回答を保存しました。ありがとうございます');
-    closeModal(); openFeedbackModal();
-  });
-  box.querySelector('#fbExportBtn').addEventListener('click', () => { feedbackDownload(YomiStats.buildReport()); flashToast('ファイルを書き出しました'); });
-  box.querySelector('#fbCopyBtn').addEventListener('click', async () => {
-    const txt = JSON.stringify(YomiStats.buildReport(), null, 2);
-    try { await navigator.clipboard.writeText(txt); flashToast('コピーしました'); }
-    catch(e){ flashToast('コピーできませんでした。ファイルに書き出してください'); }
-  });
-  box.querySelector('#fbViewBtn').addEventListener('click', () => { window.open('chartv0.html', '_blank'); });
-  box.querySelector('#fbClearBtn').addEventListener('click', () => {
-    if (!confirm('この端末の利用状況とアンケートの記録を、すべて消します。よろしいですか？')) return;
-    YomiStats.clearAll(); flashToast('記録を消しました'); closeModal(); openFeedbackModal();
-  });
-}
-document.getElementById('feedbackBtn').addEventListener('click', openFeedbackModal);
-
+/* 【v7.0】意見・アンケート、利用状況の記録、集計ページは廃止しました。 */
 /* Chart.js は、読み込みに失敗しても別の配信元を順に試す（v6.2）。失敗した試行は、エラー記録に数えない。 */
 const CHARTJS_SOURCES = [
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js',
@@ -11406,7 +11206,6 @@ window.addEventListener('DOMContentLoaded', () => {
   showFirstTimeIntro();
   setTimeout(warmupOcrWorker, 1200);
   checkUdFontLoaded();
-  YomiStats.sessionStart();   /* 【v6.2】起動を1回として、この端末の中に記録する */
   setTimeout(ensureChartJs, 2500);   /* 【v6.2】グラフ用ライブラリは、起動が落ち着いてから読み込む */
 });
 
@@ -12042,6 +11841,97 @@ document.addEventListener('change', e => {
 document.getElementById('noteDialogBtn').addEventListener('click', () => noteDialogOpen());
 document.getElementById('noteTopBtn').addEventListener('click', () => noteDialogOpen());
 
+</script>
+<script>
+
+/* ============================================================
+   【v7.0】メニュー（機能の一体化）と「機能を探す」（Ctrl+K）
+   ・上部バーの多くのボタンを、4つのメニュー（ファイル／テスト／ガイド／設定）にまとめた。
+     ボタン自体（ID・動作）は変えていないので、コマンドや他の機能からは今までどおり使える。
+   ・Ctrl+K（Macは⌘K）または「🔎 機能を探す」で、ほぼすべての機能を文字で検索して実行できる。
+   ============================================================ */
+(function(){
+  'use strict';
+  try { localStorage.removeItem('yomiStats_v1'); } catch(e){}   /* v6.2〜v6.9 が端末に作った「利用状況の記録」を消す */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const menus = Array.from(document.querySelectorAll('.tb-menu'));
+  function closeAll(except){ menus.forEach(m => { if (m !== except){ m.classList.remove('open'); const b = $('.tb-menu-btn', m); if (b) b.setAttribute('aria-expanded', 'false'); } }); }
+  menus.forEach(m => {
+    const b = $('.tb-menu-btn', m);
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !m.classList.contains('open');
+      closeAll(m); m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    $('.tb-pop', m).addEventListener('click', e => { if (e.target.closest('button,a')) setTimeout(() => closeAll(), 0); });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.tb-menu')) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+  /* テストモード中は「🧪 テスト」メニューの色を変えて、状態が分かるようにする */
+  const testMenu = $('.tb-menu[data-menu="test"]'), badge = document.getElementById('testModeBadge');
+  function syncTest(){
+    if (!testMenu || !badge) return;
+    const on = !badge.classList.contains('hidden');
+    testMenu.classList.toggle('live', on);
+    const b = $('.tb-menu-btn', testMenu); if (b) b.textContent = on ? '🧪 テスト中 ▾' : '🧪 テスト ▾';
+  }
+  if (badge){ new MutationObserver(syncTest).observe(badge, { attributes: true, attributeFilter: ['class'] }); syncTest(); }
+
+  /* ---------- 機能を探す ---------- */
+  const REG = [
+    ['ファイル','newNoteBtn','新しいノートを作る'],['ファイル','noteTopBtn','ノートモード（用紙を選んでノートを作る）'],
+    ['ファイル','importBtn','画像・PDFを取り込む'],['ファイル','saveBtn','このブラウザに保存'],
+    ['ファイル','exportPdfBtn','PDFとして書き出す'],['ファイル','exportZipBtn','ZIPで書き出す（画像とノートデータ）'],
+    ['テスト','testModeBtn','テストモードを入れる／解除する'],['テスト','testSettingsBtn','テストモードの詳細設定'],['テスト','testLogBtn','テストログを見る'],
+    ['ガイド','homeLinkBtn','ホーム（更新情報）を開く'],['ガイド','featureLinkBtn','機能紹介を開く'],['ガイド','usageLinkBtn','使い方ガイドを開く'],
+    ['ガイド','commandLinkBtn','コマンド一覧を開く'],['ガイド','researchLinkBtn','研究ページを開く'],['ガイド','termsLinkBtn','利用規約を開く'],
+    ['設定','dlcManageBtn','追加DLC（拡張機能）の管理'],['設定','ocrLangBtn','OCRで認識する言語を選ぶ'],['設定','fullscreenBtn','全画面表示の切り替え'],
+    ['設定','toolPosUpBtn','ツールを上部に表示'],['設定','toolPosSideBtn','ツールを左に表示'],
+    ['操作','undoBtn','元に戻す'],['操作','redoBtn','やり直す'],['操作','prevPageBtn','前のページへ'],['操作','nextPageBtn','次のページへ'],
+    ['操作','zoomInBtn','拡大'],['操作','zoomOutBtn','縮小'],['操作','fitZoomBtn','画面に合わせて表示'],['操作','addPageBtn','ページを追加'],
+    ['読み上げ','playAllBtn','全文を読み上げる'],['読み上げ','playSentenceBtn','この文を読み上げる'],['読み上げ','stopReadBtn','読み上げを止める'],
+    ['挿入','insertImageBtn','画像を挿入'],['挿入','insertChartBtn','グラフを挿入'],['挿入','insertLinkBtn','リンクを挿入'],['挿入','insertVideoBtn','動画を挿入'],['挿入','openCameraBtn','カメラで撮影して挿入・OCR'],
+    ['OCR','runOcrBtn','このページをOCRする'],['OCR','runOcrAllBtn','全ページをOCRする'],
+    ['コマンド','openCommandBtn','コマンドパレットを開く']
+  ];
+  const wrap = document.createElement('div'); wrap.className = 'qf-wrap'; wrap.setAttribute('role', 'dialog');
+  wrap.innerHTML = '<div class="qf-box"><input type="text" placeholder="したいことを入力（例：保存、PDF、読み上げ、カメラ、テスト）" aria-label="機能を探す"><div class="qf-list"></div><div class="qf-hint">↑↓で選ぶ ／ Enterで実行 ／ Escで閉じる ／ Ctrl+K（⌘K）でいつでも開けます</div></div>';
+  document.body.appendChild(wrap);
+  const inp = $('input', wrap), list = $('.qf-list', wrap); let items = [], sel = 0;
+  function avail(){
+    return REG.map(r => ({ g: r[0], el: document.getElementById(r[1]), t: r[2] }))
+      .filter(x => x.el && !x.el.closest('.hidden') && !x.el.classList.contains('hidden') && !x.el.disabled);
+  }
+  function render(){
+    const q = inp.value.trim().toLowerCase();
+    items = avail().filter(x => !q || x.t.toLowerCase().includes(q) || x.g.toLowerCase().includes(q) || (x.el.title || '').toLowerCase().includes(q));
+    if (sel >= items.length) sel = 0;
+    list.innerHTML = '';
+    items.forEach((x, i) => {
+      const d = document.createElement('div'); d.className = 'qf-it' + (i === sel ? ' on' : '');
+      d.innerHTML = '<span></span><small></small>'; d.firstChild.textContent = x.t; d.lastChild.textContent = x.g;
+      d.addEventListener('click', () => run(i)); list.appendChild(d);
+    });
+    if (!items.length) list.innerHTML = '<div class="qf-it">見つかりませんでした</div>';
+  }
+  function run(i){ const x = items[i]; if (!x) return; close(); setTimeout(() => x.el.click(), 30); }
+  function open(){ closeAll(); wrap.classList.add('open'); inp.value = ''; sel = 0; render(); setTimeout(() => inp.focus(), 20); }
+  function close(){ wrap.classList.remove('open'); }
+  document.getElementById('quickFindBtn').addEventListener('click', open);
+  wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+  inp.addEventListener('input', () => { sel = 0; render(); });
+  inp.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); render(); const n = list.children[sel]; if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.max(0, sel - 1); render(); const n = list.children[sel]; if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter'){ e.preventDefault(); run(sel); }
+    else if (e.key === 'Escape'){ e.preventDefault(); close(); }
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')){ e.preventDefault(); wrap.classList.contains('open') ? close() : open(); }
+  });
+})();
 </script>
 
 <!--
